@@ -8,7 +8,7 @@ export async function GET(){
   if(!response.ok)throw new Error(`Provider HTTP ${response.status}`);
   const result:unknown=await response.json();
   const pairs=(Array.isArray(result)?result:[]) as Pair[];
-  const matching=pairs.filter(p=>p.chainId==='ethereum'&&[p.baseToken?.address,p.quoteToken?.address].some(a=>a?.toLowerCase()===TOKEN.toLowerCase())&&Number(p.priceUsd)>0);
+  const matching=pairs.filter(p=>p.chainId==='ethereum'&&p.baseToken?.address?.toLowerCase()===TOKEN.toLowerCase()&&Number.isFinite(Number(p.priceUsd))&&Number(p.priceUsd)>0);
   matching.sort((a,b)=>(b.liquidity?.usd??0)-(a.liquidity?.usd??0));
   const pair=matching[0];
   if(!pair)return NextResponse.json({status:'unavailable',updatedAt:new Date().toISOString()},{headers:{'Cache-Control':'no-store'}});
