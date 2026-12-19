@@ -29,3 +29,10 @@ The displayed FDV and market capitalization are third-party estimates; neither i
 The project is a newly built, standalone reproduction based on the supplied token image and design direction; it is not an export of the previous hosted site's repository.
 
 Contact email displayed in footer: ustd.officals@atomicmail.io (mailto link).
+
+
+## TokenPocket buy button
+The homepage button opens the official TokenPocket website. In the wallet select Ethereum > Swap and paste the contract address. This does not guarantee a trade route or preselect a token. No transaction is initiated by the website.
+
+## Automatic language
+The site uses the visitor's primary browser language (Chinese `zh-*` -> Chinese, otherwise English). A visitor can override this with the header language button, which persists in localStorage. The document language attribute updates when the selected language changes.
